@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06131a">
+  <meta name="description" content="退潮之前，一部关于潮水、谎言和一场失控表演的多视角悬疑视觉小说。">
+  <title>退潮之前 · Before Low Tide</title>
+  <link rel="icon" href="engine/shell.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cover.png" as="image">
+  <link rel="preload" href="assets/title.png" as="image">
+  <link rel="stylesheet" href="engine/signature.css">
+  <link rel="stylesheet" href="engine/style.css">
+  <link rel="stylesheet" href="engine/panels.css">
+  <link rel="stylesheet" href="engine/puzzles.css">
+  <script defer src="engine/story.js"></script>
+  <script defer src="chapters/a.js"></script>
+  <script defer src="chapters/b.js"></script>
+  <script defer src="chapters/c.js"></script>
+  <script defer src="chapters/d.js"></script>
+  <script defer src="chapters/e.js"></script>
+  <script defer src="chapters/f.js"></script>
+  <script defer src="chapters/g.js"></script>
+  <script defer src="chapters/h.js"></script>
+  <script defer src="chapters/i.js"></script>
+  <script defer src="chapters/j.js"></script>
+  <script defer src="chapters/k.js"></script>
+  <script defer src="chapters/l.js"></script>
+  <script defer src="chapters/m.js"></script>
+  <script defer src="chapters/z.js"></script>
+  <script defer src="chapters/letters.js"></script>
+  <script defer src="engine/art.js"></script>
+  <script defer src="engine/ui.js"></script>
+  <script defer src="engine/puzzles.js"></script>
+  <script defer src="engine/game.js"></script>
+  <script defer src="engine/panels.js"></script>
+</head>
+<body>
+  <main id="stage" class="home">
+    <section id="home" aria-label="主菜单">
+      <img class="key-art" src="assets/cover.png" alt="">
+      <div class="branding"><img src="engine/shell.svg" alt=""><span>白礁饭店</span></div>
+      <section id="title">
+        <h1><img src="assets/title.png" alt="退潮之前"></h1>
+        <div class="sub" lang="en">BEFORE LOW TIDE</div>
+      </section>
+      <nav id="launch" aria-label="开始">
+        <button id="resume" class="primary" data-icon="resume" hidden>继续游戏</button>
+        <button id="start" class="primary" data-icon="play">开始游戏</button>
+        <button data-panel="tree" data-icon="tree">剧情树</button>
+        <button data-panel="saves" data-icon="save">存读档</button>
+      </nav>
+      <nav class="collections" aria-label="收藏">
+        <button data-panel="cast" data-icon="cast">人物志</button>
+        <i></i><button data-panel="gallery" data-icon="gallery">剧照集</button>
+        <i></i><button data-panel="ends" data-icon="diamond">结局 <small id="meter"></small></button>
+      </nav>
+    </section>
+    <section id="play" hidden aria-label="故事">
+      <div id="scene"></div>
+      <div id="shade"></div>
+      <header class="slate">
+        <div><time id="clock"></time><span id="place"></span></div>
+        <button data-panel="tree" title="查看本章剧情树"><span id="part"></span><span id="pov"></span></button>
+      </header>
+      <article id="talk">
+        <div id="speaker"></div>
+        <div class="textbox">
+          <div id="dialogue" aria-hidden="true"></div>
+          <span id="readout" class="sr" aria-live="polite"></span>
+          <button id="next" aria-label="继续" title="空格或点击画面继续"><b></b></button>
+        </div>
+      </article>
+      <div id="choices" aria-label="选择" hidden></div>
+      <div id="puzzle" hidden></div>
+      <section id="ending" hidden></section>
+      <div id="card" hidden></div>
+      <div id="newClue" hidden></div>
+      <nav id="toolbar" aria-label="阅读">
+        <button data-icon="back" id="back" title="上一页 (←)" aria-label="上一页"></button>
+        <button data-icon="history" data-panel="log" title="对话记录 (L)" aria-label="对话记录"></button>
+        <button data-icon="book" data-panel="clues" title="调查笔记 (B)"><span>笔记</span></button>
+        <button data-icon="tree" data-panel="tree" title="剧情树 (M)"><span>剧情树</span></button>
+        <button data-icon="save" data-panel="saves" title="存读档 (S)" aria-label="存读档"></button>
+        <i></i>
+        <button data-icon="type" id="mode" title="切换逐字或整句显示 (T)"><span>逐字</span></button>
+        <button data-icon="auto" id="auto" title="自动播放 (A)"><span>自动</span></button>
+        <button data-icon="fast" id="skipRead" title="跳过已读内容，遇到未读、选择或调查会停下 (K)" aria-label="跳过已读内容"><span>跳已读</span></button>
+        <button data-icon="eye" id="hide" title="隐藏界面 (H)，点击恢复" aria-label="隐藏界面"></button>
+      </nav>
+    </section>
+    <nav id="system" aria-label="系统">
+      <button id="homeKey" data-icon="home" title="回到主菜单，自动保存" aria-label="主菜单"></button>
+      <button id="audioKey" data-icon="sound" title="声音开关 (V)" aria-label="声音开关"></button>
+      <button data-panel="settings" data-icon="gear" title="设置 (Esc)" aria-label="设置"></button>
+      <button data-icon="full" id="full" title="全屏 (F)" aria-label="全屏"></button>
+    </nav>
+    <aside id="toast" role="status" hidden></aside>
+    <noscript>请用浏览器打开游戏并允许 JavaScript 运行。</noscript>
+  </main>
+
+  <dialog id="panel" aria-labelledby="heading">
+    <header class="panel-top">
+      <div><span class="overline" id="eyebrow"></span><h2 id="heading"></h2></div>
+      <div id="panelActions"></div>
+      <button data-icon="x" class="circle" id="close" title="关闭 (Esc)" aria-label="关闭"></button>
+    </header>
+    <div id="content"></div>
+    <footer id="panelFooter"></footer>
+  </dialog>
+  <dialog id="picture" aria-label="欣赏剧照">
+    <img alt="" id="still">
+    <button data-icon="x" class="circle" id="exitPic" aria-label="关闭剧照"></button>
+    <button data-icon="right" class="circle" id="prevPic" aria-label="上一张"></button>
+    <button data-icon="right" class="circle" id="nextPic" aria-label="下一张"></button>
+    <div id="caption"></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="askTitle">
+    <h3 id="askTitle"></h3><p id="question"></p>
+    <div class="button-row"><button id="no">取消</button><button id="yes" class="primary">确定</button></div>
+  </dialog>
+</body>
+</html>
